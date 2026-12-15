@@ -25,12 +25,14 @@ function ContactCard() {
       <form onSubmit={handleSubmit} className="flex flex-col gap-2">
         <div className="flex gap-2">
           <Input
+            aria-label="Name"
             placeholder="Name"
             value={name}
             onChange={(e) => setName(e.target.value)}
             required
           />
           <Input
+            aria-label="Email"
             type="email"
             placeholder="Email"
             value={email}
@@ -39,6 +41,7 @@ function ContactCard() {
           />
         </div>
         <Textarea
+          aria-label="Message"
           placeholder="Message"
           value={message}
           onChange={(e) => setMessage(e.target.value)}
@@ -47,7 +50,7 @@ function ContactCard() {
         />
         <Button
           type="submit"
-          className="w-full bg-accent-primary text-white hover:bg-accent-primary/90"
+          className="w-full bg-accent-primary text-background hover:bg-accent-primary/90"
         >
           <Send className="h-4 w-4" />
           Send Message

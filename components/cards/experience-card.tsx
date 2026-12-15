@@ -81,7 +81,7 @@ function ExperienceItem({ exp }: { exp: ExperienceEntry }) {
             <Button
               variant="link"
               onClick={() => setExpanded(!expanded)}
-              className="h-auto p-0 font-mono text-xs text-accent-primary transition-colors hover:text-accent-primary/80 hover:no-underline"
+              className="h-auto p-0 font-mono text-xs text-accent-primary transition-colors"
             >
               {expanded ? '- Show less' : '+ Show more'}
             </Button>

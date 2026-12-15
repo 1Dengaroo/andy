@@ -24,6 +24,9 @@ function QuFlowCard() {
     <>
       <Card
         id="quflow"
+        role="button"
+        aria-haspopup="dialog"
+        aria-labelledby="quflow-title"
         className="group relative aspect-[5/2] cursor-pointer overflow-hidden !border-0"
         tabIndex={0}
         onClick={() => setOpen(true)}
@@ -166,6 +169,7 @@ function QuFlowCard() {
                 Project
               </span>
               <h3
+                id="quflow-title"
                 className="text-lg font-extrabold tracking-tight text-white sm:text-2xl"
                 style={{ fontFamily: 'var(--font-space-grotesk)' }}
               >

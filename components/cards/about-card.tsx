@@ -22,7 +22,7 @@ function AboutCard() {
       </div>
       <div className="mt-6 flex flex-1 flex-col items-center justify-between">
         <div className="text-center">
-          <h3 className="text-lg font-semibold">Andy Deng</h3>
+          <h2 className="text-lg font-semibold">Andy Deng</h2>
           <p className="mt-2 text-sm text-muted-foreground">Full-stack software engineer</p>
           <p className="text-sm text-muted-foreground">Based in New York</p>
         </div>

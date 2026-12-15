@@ -14,7 +14,7 @@ const BORDER_SUBTLE = '#f0f0f1';
 const INK = '#27272a';
 const LINE = '#e4e4e7';
 const LINE_STRONG = '#d4d4d8';
-const MUTED = '#a1a1aa';
+const MUTED = '#70707c';
 
 const SHADOW_LG = '0 1px 3px rgba(0,0,0,0.05), 0 6px 16px rgba(0,0,0,0.04)';
 const SHADOW_MD = '0 1px 2px rgba(0,0,0,0.04), 0 3px 10px rgba(0,0,0,0.03)';
@@ -34,6 +34,9 @@ function LeafpadCard() {
     <>
       <Card
         id="toolbench"
+        role="button"
+        aria-haspopup="dialog"
+        aria-labelledby="toolbench-title"
         className="group relative aspect-[5/2] cursor-pointer overflow-hidden !border-0"
         tabIndex={0}
         onClick={() => setOpen(true)}
@@ -309,6 +312,7 @@ function LeafpadCard() {
                 Developer Tools
               </span>
               <span
+                id="toolbench-title"
                 className="text-lg font-bold tracking-tight text-white sm:text-xl"
                 style={{ fontFamily: 'var(--font-space-grotesk)', letterSpacing: '-0.025em' }}
               >

@@ -22,6 +22,9 @@ function ReadAloudCard() {
     <>
       <Card
         id="readaloud"
+        role="button"
+        aria-haspopup="dialog"
+        aria-labelledby="readaloud-title"
         className="group relative aspect-[5/2] cursor-pointer overflow-hidden !border-0"
         tabIndex={0}
         onClick={() => setOpen(true)}
@@ -135,6 +138,7 @@ function ReadAloudCard() {
                 Project
               </span>
               <span
+                id="readaloud-title"
                 className="text-lg font-bold tracking-tight text-white sm:text-xl"
                 style={{ fontFamily: 'var(--font-space-grotesk)', letterSpacing: '-0.025em' }}
               >

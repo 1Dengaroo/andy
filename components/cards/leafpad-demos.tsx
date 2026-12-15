@@ -6,7 +6,7 @@ import { useState, useRef, useCallback, useMemo, type ReactNode } from 'react';
 const CARD = '#ffffff';
 const FG = '#18181b';
 const FG_SECONDARY = '#52525b';
-const FG_MUTED = '#a1a1aa';
+const FG_MUTED = '#70707c';
 const BORDER = '#e4e4e7';
 const BORDER_SUBTLE = '#f0f0f1';
 const PRIMARY = '#18181b';

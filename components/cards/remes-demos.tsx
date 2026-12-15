@@ -6,7 +6,7 @@ import { useState, useRef, useCallback, useEffect } from 'react';
 const CARD = '#ffffff';
 const FG = '#1c1a30';
 const FG_SECONDARY = '#5e5c78';
-const FG_MUTED = '#7e7c9a';
+const FG_MUTED = '#656381';
 const BORDER = '#ddd8ed';
 const BORDER_SUBTLE = '#e4e2f2';
 const PRIMARY = '#6366f1';

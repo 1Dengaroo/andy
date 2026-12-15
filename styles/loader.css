@@ -53,3 +53,20 @@
   opacity: 0;
   animation: logoFadeIn 700ms ease-in-out 1800ms forwards;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-container,
+  .logo-wrapper,
+  .logo-path,
+  .logo-letter {
+    animation: none !important;
+  }
+
+  .logo-path {
+    stroke-dashoffset: 0;
+  }
+
+  .logo-letter {
+    opacity: 1;
+  }
+}

@@ -12,6 +12,9 @@ function SigdiffCard() {
     <>
       <Card
         id="sigdiff"
+        role="button"
+        aria-haspopup="dialog"
+        aria-labelledby="sigdiff-title"
         className="group relative aspect-[5/2] cursor-pointer overflow-hidden !border-0"
         tabIndex={0}
         onClick={() => setOpen(true)}
@@ -104,6 +107,7 @@ function SigdiffCard() {
                 Open Source
               </span>
               <span
+                id="sigdiff-title"
                 className="text-xl font-bold tracking-tight text-white sm:text-2xl"
                 style={{ fontFamily: 'monospace' }}
               >

@@ -3,10 +3,12 @@
 import { useEffect, useRef } from 'react';
 import { useTheme } from 'next-themes';
 import * as THREE from 'three';
+import { useReducedMotion } from '@/lib/use-reduced-motion';
 
 export default function GridBackground() {
   const containerRef = useRef<HTMLDivElement>(null);
   const { resolvedTheme } = useTheme();
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     const container = containerRef.current;
@@ -99,7 +101,8 @@ export default function GridBackground() {
       glowMat.uniforms.uTime.value = elapsed;
 
       renderer.render(scene, camera);
-      animationId = requestAnimationFrame(animate);
+      // Reduced motion: draw a single static frame and stop.
+      if (!reducedMotion) animationId = requestAnimationFrame(animate);
     };
 
     animate();
@@ -123,7 +126,7 @@ export default function GridBackground() {
         container.removeChild(renderer.domElement);
       }
     };
-  }, [resolvedTheme]);
+  }, [resolvedTheme, reducedMotion]);
 
   return <div ref={containerRef} className="h-full w-full" />;
 }

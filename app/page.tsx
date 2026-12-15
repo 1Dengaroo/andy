@@ -27,7 +27,7 @@ const Page = () => {
 
   return (
     <div className="mb-8 mt-4 flex w-full flex-col items-center gap-3 px-2">
-      <FadeIn className="mx-auto w-full max-w-7xl">
+      <FadeIn eager className="mx-auto w-full max-w-7xl">
         <Controls contentVisible={contentVisible} onToggleContent={toggle} />
       </FadeIn>
 
@@ -42,10 +42,10 @@ const Page = () => {
       >
         {/* Row 1: About (photo) | Welcome */}
         <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-3 lg:grid-cols-3">
-          <FadeIn className="order-2 lg:order-none lg:col-span-1" delay={D}>
+          <FadeIn eager className="order-2 lg:order-none lg:col-span-1" delay={D}>
             <AboutCard />
           </FadeIn>
-          <FadeIn className="order-1 h-full lg:order-none lg:col-span-2">
+          <FadeIn eager className="order-1 h-full lg:order-none lg:col-span-2">
             <WelcomeCard />
           </FadeIn>
         </div>

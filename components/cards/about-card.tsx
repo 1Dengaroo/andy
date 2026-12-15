@@ -1,6 +1,5 @@
 'use client';
 
-import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Card } from '../ui/card';
@@ -9,20 +8,16 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../ui/
 import { socialLinks } from '@/lib/data';
 
 function AboutCard() {
-  const [loaded, setLoaded] = useState(false);
-
   return (
     <Card className="flex h-full flex-col items-center justify-center p-6">
       <div className="relative h-80 w-80 overflow-hidden rounded-full bg-muted">
-        {!loaded && <div className="absolute inset-0 animate-pulse bg-muted" />}
         <Image
           src="/images/pfp.webp"
           alt="Andy Deng"
           fill
           sizes="320px"
-          loading="lazy"
-          className={`object-cover transition-all duration-500 ${loaded ? 'opacity-100' : 'opacity-0'}`}
-          onLoad={() => setLoaded(true)}
+          priority
+          className="object-cover"
         />
       </div>
       <div className="mt-6 flex flex-1 flex-col items-center justify-between">

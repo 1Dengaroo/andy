@@ -7,15 +7,23 @@ interface FadeInProps {
   className?: string;
   delay?: number;
   id?: string;
+  /** Above-the-fold content: rendered visible in the initial HTML, no reveal animation. */
+  eager?: boolean;
 }
 
-export default function FadeIn({ children, className = '', delay = 0, id }: FadeInProps) {
+export default function FadeIn({
+  children,
+  className = '',
+  delay = 0,
+  id,
+  eager = false
+}: FadeInProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(eager);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || eager) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -29,18 +37,16 @@ export default function FadeIn({ children, className = '', delay = 0, id }: Fade
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [eager]);
+
+  const state = isVisible ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0';
 
   return (
     <div
       ref={ref}
       id={id}
-      className={className}
-      style={{
-        opacity: isVisible ? 1 : 0,
-        transform: isVisible ? 'translateY(0)' : 'translateY(12px)',
-        transition: `opacity 0.45s ease-out ${delay}ms, transform 0.45s ease-out ${delay}ms`
-      }}
+      className={`${className} ${state} transition-[opacity,transform] duration-500 ease-out motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none`}
+      style={{ transitionDelay: `${delay}ms` }}
     >
       {children}
     </div>

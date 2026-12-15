@@ -7,12 +7,21 @@ import OoeyCard from './ooey-card';
 import QuFlowCard from './quflow-card';
 import ReadAloudCard from './readaloud-card';
 
-const ARCHIVED = [
-  { hash: '#readaloud', Card: ReadAloudCard },
+interface ArchivedProject {
+  hash: string;
+  Card: () => React.JSX.Element;
+  hidden?: boolean;
+}
+
+const ALL_ARCHIVED: readonly ArchivedProject[] = [
+  // Hidden: the read-aloud-silk.vercel.app deployment is paused (503). Remove `hidden` to restore.
+  { hash: '#readaloud', Card: ReadAloudCard, hidden: true },
   { hash: '#toolbench', Card: LeafpadCard },
   { hash: '#ooey', Card: OoeyCard },
   { hash: '#quflow', Card: QuFlowCard }
-] as const;
+];
+
+const ARCHIVED = ALL_ARCHIVED.filter((project) => !project.hidden);
 
 const STAGGER = 60;
 

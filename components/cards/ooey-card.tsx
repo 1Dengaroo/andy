@@ -13,7 +13,6 @@ function OoeyCard() {
         id="ooey"
         role="button"
         aria-haspopup="dialog"
-        aria-labelledby="ooey-title"
         className="group relative aspect-[5/2] cursor-pointer overflow-hidden !border-0"
         tabIndex={0}
         onClick={() => setOpen(true)}
@@ -36,12 +35,7 @@ function OoeyCard() {
               <span className="mb-1 block font-mono text-[0.6rem] uppercase tracking-widest text-white/50">
                 Freelance
               </span>
-              <p
-                id="ooey-title"
-                className="heading-serif text-xl font-semibold text-white sm:text-2xl"
-              >
-                Ooey
-              </p>
+              <p className="heading-serif text-xl font-semibold text-white sm:text-2xl">Ooey</p>
             </div>
             <ArrowUpRight className="h-4 w-4 text-white/40 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white/80" />
           </div>

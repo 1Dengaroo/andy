@@ -45,7 +45,6 @@ function RemesCard() {
         id="remes"
         role="button"
         aria-haspopup="dialog"
-        aria-labelledby="remes-title"
         className="group relative aspect-[5/2] cursor-pointer overflow-hidden !border-0"
         tabIndex={0}
         onClick={() => setOpen(true)}
@@ -136,7 +135,6 @@ function RemesCard() {
                 AI-Powered Outbound
               </span>
               <span
-                id="remes-title"
                 className="text-xl font-bold tracking-tight sm:text-2xl"
                 style={{ color: '#ffffff', fontFamily: 'var(--font-space-grotesk)' }}
               >

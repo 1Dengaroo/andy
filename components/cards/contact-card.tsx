@@ -50,7 +50,7 @@ function ContactCard() {
         />
         <Button
           type="submit"
-          className="w-full bg-accent-primary text-background hover:bg-accent-primary/90"
+          className="w-full bg-accent-primary text-on-accent hover:bg-accent-primary/90"
         >
           <Send className="h-4 w-4" />
           Send Message

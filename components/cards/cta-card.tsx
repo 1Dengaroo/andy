@@ -75,8 +75,8 @@ function CTACard() {
       <Card className="flex h-full w-full flex-col justify-between gap-4 !border-accent-primary/20 bg-accent-primary p-6 sm:flex-row sm:items-center">
         <div className="flex items-center gap-3">
           <div>
-            <p className="heading-serif text-lg font-semibold text-background">Reach out</p>
-            <p className="mt-0.5 text-xs text-background">
+            <p className="heading-serif text-lg font-semibold text-white">Reach out</p>
+            <p className="mt-0.5 text-xs text-white/70">
               Messages reach me directly &mdash; I&apos;ll get back to you.
             </p>
           </div>
@@ -86,7 +86,7 @@ function CTACard() {
             <DropdownMenuTrigger asChild>
               <Button
                 variant="outline"
-                className="group/cta rounded-sm border-background/20 bg-background/10 text-background backdrop-blur-sm hover:bg-background/20 hover:text-background"
+                className="group/cta rounded-sm border-white/20 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 hover:text-white"
               >
                 Get in Touch
                 <ArrowRight className="ml-1 h-3.5 w-3.5 transition-transform duration-200 group-hover/cta:translate-x-0.5" />
@@ -116,7 +116,7 @@ function CTACard() {
                         variant="ghost"
                         size="icon"
                         asChild
-                        className="h-8 w-8 text-background/80 transition-all duration-200 hover:-translate-y-0.5 hover:bg-background/10 hover:text-background active:translate-y-0"
+                        className="h-8 w-8 text-white/60 transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/10 hover:text-white active:translate-y-0"
                       >
                         <Link
                           href={link.href}
@@ -215,7 +215,7 @@ function CTACard() {
                 <Button
                   type="submit"
                   disabled={status === 'sending'}
-                  className="mt-1 w-full rounded-sm bg-accent-primary text-background hover:bg-accent-primary/90"
+                  className="mt-1 w-full rounded-sm bg-accent-primary text-on-accent hover:bg-accent-primary/90"
                 >
                   <Send className="h-3.5 w-3.5" />
                   {status === 'sending' ? 'Sending...' : 'Send Message'}

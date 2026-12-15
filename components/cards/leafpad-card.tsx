@@ -50,7 +50,7 @@ function LeafpadCard() {
         <div className="absolute inset-0" style={{ backgroundColor: BASE }} />
 
         {/* Floating UI elements */}
-        <div className="absolute inset-0 overflow-hidden">
+        <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
           {/* Editor window mockup — center-right */}
           <div
             className="absolute transition-transform duration-700 group-hover:translate-y-[-4px]"

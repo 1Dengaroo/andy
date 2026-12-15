@@ -49,7 +49,10 @@ function SigdiffCard() {
         />
 
         {/* One signature change → one version bump */}
-        <div className="absolute right-[7%] top-1/2 hidden -translate-y-1/2 font-mono sm:block">
+        <div
+          aria-hidden="true"
+          className="absolute right-[7%] top-1/2 hidden -translate-y-1/2 font-mono sm:block"
+        >
           <div className="space-y-1.5 text-[10px] leading-none">
             <div
               className="flex items-center gap-2 transition-opacity duration-500 group-hover:opacity-60"

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -31,6 +31,7 @@ type ContactForm = z.infer<typeof contactSchema>;
 
 function CTACard() {
   const [dialogOpen, setDialogOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
   const {
@@ -85,6 +86,7 @@ function CTACard() {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button
+                ref={triggerRef}
                 variant="outline"
                 className="group/cta rounded-sm border-white/20 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 hover:text-white"
               >
@@ -150,7 +152,12 @@ function CTACard() {
             }, 200);
         }}
       >
-        <DialogContent>
+        <DialogContent
+          onCloseAutoFocus={(e) => {
+            e.preventDefault();
+            triggerRef.current?.focus();
+          }}
+        >
           {status === 'sent' ? (
             <div className="flex flex-col items-center gap-4 py-6">
               <VisuallyHidden.Root>

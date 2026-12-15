@@ -120,7 +120,7 @@ function RShortsCard() {
               <div className="flex items-center gap-2">
                 <Image
                   src="/logos/rshorts-logo.svg"
-                  alt="r/Shorts"
+                  alt=""
                   width={20}
                   height={20}
                   className="rounded-sm"

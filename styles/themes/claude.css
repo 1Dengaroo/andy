@@ -10,7 +10,7 @@
 
 [data-theme='claude'] {
   /* Semantic tokens (oklch L C H) */
-  --accent-primary: 0.665 0.15 45;
+  --accent-primary: 0.67 0.15 45;
   --accent-secondary: 0.58 0.12 35;
 
   --surface-primary: 0.18 0.015 50;

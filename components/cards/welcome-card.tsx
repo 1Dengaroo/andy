@@ -25,7 +25,7 @@ function WelcomeCard() {
             Reach out:{' '}
             <a
               href="mailto:andydeng0224@gmail.com"
-              className="text-accent-primary transition-colors hover:text-accent-primary/80"
+              className="text-accent-primary transition-colors hover:underline"
             >
               andydeng0224@gmail.com
             </a>

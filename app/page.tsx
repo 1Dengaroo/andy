@@ -27,9 +27,11 @@ const Page = () => {
 
   return (
     <div className="mb-8 mt-4 flex w-full flex-col items-center gap-3 px-2">
-      <FadeIn eager className="mx-auto w-full max-w-7xl">
-        <Controls contentVisible={contentVisible} onToggleContent={toggle} />
-      </FadeIn>
+      <header className="w-full max-w-7xl">
+        <FadeIn eager>
+          <Controls contentVisible={contentVisible} onToggleContent={toggle} />
+        </FadeIn>
+      </header>
 
       <div
         style={{
@@ -40,42 +42,47 @@ const Page = () => {
         }}
         className="flex w-full flex-col items-center gap-3"
       >
-        {/* Row 1: About (photo) | Welcome */}
-        <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-3 lg:grid-cols-3">
-          <FadeIn eager className="order-2 lg:order-none lg:col-span-1" delay={D}>
-            <AboutCard />
-          </FadeIn>
-          <FadeIn eager className="order-1 h-full lg:order-none lg:col-span-2">
-            <WelcomeCard />
-          </FadeIn>
-        </div>
-
-        {/* Row 2: First row of project cards — 3 columns */}
-        <div
-          id="projects"
-          className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
-        >
-          <FadeIn>
-            <SigdiffCard />
-          </FadeIn>
-          <FadeIn delay={D}>
-            <RemesCard />
-          </FadeIn>
-          <FadeIn delay={D * 2}>
-            <RShortsCard />
-          </FadeIn>
-        </div>
-
-        {/* Row 3: Archived project cards — collapsed by default */}
-        <FadeIn className="mx-auto w-full max-w-7xl">
-          <ArchivedProjects />
-        </FadeIn>
-
-        {/* Row 4: CTA + Footer */}
-        <FadeIn className="mx-auto flex w-full max-w-7xl flex-col gap-3">
-          <div id="contact">
-            <CTACard />
+        <main className="flex w-full flex-col items-center gap-3">
+          {/* Row 1: About (photo) | Welcome */}
+          <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-3 lg:grid-cols-3">
+            <FadeIn eager className="order-2 lg:order-none lg:col-span-1" delay={D}>
+              <AboutCard />
+            </FadeIn>
+            <FadeIn eager className="order-1 h-full lg:order-none lg:col-span-2">
+              <WelcomeCard />
+            </FadeIn>
           </div>
+
+          {/* Row 2: First row of project cards — 3 columns */}
+          <div
+            id="projects"
+            className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
+          >
+            <FadeIn>
+              <SigdiffCard />
+            </FadeIn>
+            <FadeIn delay={D}>
+              <RemesCard />
+            </FadeIn>
+            <FadeIn delay={D * 2}>
+              <RShortsCard />
+            </FadeIn>
+          </div>
+
+          {/* Row 3: Archived project cards — collapsed by default */}
+          <FadeIn className="mx-auto w-full max-w-7xl">
+            <ArchivedProjects />
+          </FadeIn>
+
+          {/* Row 4: CTA */}
+          <FadeIn className="mx-auto w-full max-w-7xl">
+            <div id="contact">
+              <CTACard />
+            </div>
+          </FadeIn>
+        </main>
+
+        <FadeIn className="mx-auto w-full max-w-7xl">
           <FooterCard />
         </FadeIn>
       </div>

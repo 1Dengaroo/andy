@@ -33,6 +33,9 @@ function RShortsCard() {
     <>
       <Card
         id="rshorts"
+        role="button"
+        aria-haspopup="dialog"
+        aria-labelledby="rshorts-title"
         className="group relative aspect-[5/2] cursor-pointer overflow-hidden !border-0"
         tabIndex={0}
         onClick={() => setOpen(true)}
@@ -124,6 +127,7 @@ function RShortsCard() {
                   className="rounded-sm"
                 />
                 <span
+                  id="rshorts-title"
                   className="text-xl font-bold tracking-tight text-white sm:text-2xl"
                   style={{ fontFamily: 'var(--font-space-grotesk)' }}
                 >

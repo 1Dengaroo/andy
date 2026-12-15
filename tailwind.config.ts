@@ -42,6 +42,7 @@ export default {
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
+        'on-accent': 'hsl(var(--on-accent, 0 0% 100%))',
         'accent-primary': 'oklch(var(--accent-primary) / <alpha-value>)',
         'accent-secondary': 'oklch(var(--accent-secondary) / <alpha-value>)'
       },

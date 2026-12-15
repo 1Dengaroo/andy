@@ -111,6 +111,7 @@ function SettingsDialog({
                     <button
                       key={t.id}
                       onClick={() => setTheme(t.id)}
+                      aria-pressed={isActive}
                       className={cn(
                         'flex flex-col items-center gap-1.5 rounded-sm border p-3 text-xs transition-colors',
                         'hover:bg-accent/50',
@@ -134,8 +135,11 @@ function SettingsDialog({
           </section>
 
           <section>
-            <h3 className="mb-3 text-sm font-medium">Font</h3>
+            <h3 id="settings-font-label" className="mb-3 text-sm font-medium">
+              Font
+            </h3>
             <select
+              aria-labelledby="settings-font-label"
               value={fontMounted ? fontId : ''}
               onChange={(e) => setFont(e.target.value)}
               className="w-full rounded-sm border border-border bg-background px-3 py-2 text-sm text-foreground transition-colors hover:border-ring/50 focus:border-ring"
@@ -154,8 +158,11 @@ function SettingsDialog({
           </section>
 
           <section>
-            <h3 className="mb-3 text-sm font-medium">Background</h3>
+            <h3 id="settings-background-label" className="mb-3 text-sm font-medium">
+              Background
+            </h3>
             <select
+              aria-labelledby="settings-background-label"
               value={background.mounted ? background.backgroundId : 'none'}
               onChange={(e) => background.setBackground(e.target.value)}
               className="w-full rounded-sm border border-border bg-background px-3 py-2 text-sm text-foreground transition-colors hover:border-ring/50 focus:border-ring"
@@ -173,10 +180,13 @@ function SettingsDialog({
 
           <section>
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-medium">Hide content</h3>
+              <h3 id="settings-hide-content-label" className="text-sm font-medium">
+                Hide content
+              </h3>
               <button
                 onClick={onToggleContent}
                 role="switch"
+                aria-labelledby="settings-hide-content-label"
                 aria-checked={!contentVisible}
                 className={cn(
                   'relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors',

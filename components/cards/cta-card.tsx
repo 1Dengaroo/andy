@@ -174,20 +174,35 @@ function CTACard() {
               <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-2.5">
                 <div className="flex gap-2">
                   <div className="flex-1">
-                    <Input placeholder="Name" {...register('name')} />
+                    <label htmlFor="contact-name" className="sr-only">
+                      Name
+                    </label>
+                    <Input id="contact-name" placeholder="Name" {...register('name')} />
                     {errors.name && (
                       <p className="mt-1 text-xs text-destructive">{errors.name.message}</p>
                     )}
                   </div>
                   <div className="flex-1">
-                    <Input type="email" placeholder="Email" {...register('email')} />
+                    <label htmlFor="contact-email" className="sr-only">
+                      Email
+                    </label>
+                    <Input
+                      id="contact-email"
+                      type="email"
+                      placeholder="Email"
+                      {...register('email')}
+                    />
                     {errors.email && (
                       <p className="mt-1 text-xs text-destructive">{errors.email.message}</p>
                     )}
                   </div>
                 </div>
                 <div>
+                  <label htmlFor="contact-message" className="sr-only">
+                    Message
+                  </label>
                   <Textarea
+                    id="contact-message"
                     placeholder="Message"
                     rows={3}
                     {...register('message')}
@@ -200,7 +215,7 @@ function CTACard() {
                 <Button
                   type="submit"
                   disabled={status === 'sending'}
-                  className="mt-1 w-full rounded-sm bg-accent-primary text-white hover:bg-accent-primary/90"
+                  className="mt-1 w-full rounded-sm bg-accent-primary text-on-accent hover:bg-accent-primary/90"
                 >
                   <Send className="h-3.5 w-3.5" />
                   {status === 'sending' ? 'Sending...' : 'Send Message'}

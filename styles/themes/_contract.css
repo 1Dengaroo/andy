@@ -46,6 +46,7 @@
  * --popover-foreground    Popover text
  * --primary               Primary button/action
  * --primary-foreground    Primary button text
+ * --on-accent            Text on a solid accent-colored button (HSL; must reach 4.5:1 on --accent-primary)
  * --secondary             Secondary button/action
  * --secondary-foreground  Secondary button text
  * --muted                 Muted background

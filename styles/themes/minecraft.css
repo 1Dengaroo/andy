@@ -62,6 +62,7 @@
   --popover-foreground: 40 10% 85%;
   --primary: 106 37% 44%;
   --primary-foreground: 0 0% 100%;
+  --on-accent: 25 30% 1%;
   --secondary: 25 12% 24%;
   --secondary-foreground: 40 8% 78%;
   --muted: 25 8% 19%;
@@ -122,4 +123,11 @@
   border-left-color: hsl(106 25% 35%);
   border-right-color: hsl(106 20% 18%);
   border-bottom-color: hsl(106 20% 15%);
+}
+
+/* Accent text on dark card surfaces: the base accent is 3.6:1 there, and it stays unchanged
+   so accent fills (CTA card) keep their white-text contrast. Use a lighter shade for text only. */
+[data-theme='minecraft'] .section-label,
+[data-theme='minecraft'] .text-accent-primary {
+  color: oklch(0.665 0.15 145);
 }

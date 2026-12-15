@@ -39,22 +39,23 @@ Every theme must define these CSS variables:
 
 Required for shadcn/ui component compatibility:
 
-| Token                                        | Purpose                |
-| -------------------------------------------- | ---------------------- |
-| `--background` / `--foreground`              | Page defaults          |
-| `--card` / `--card-foreground`               | Card surfaces          |
-| `--popover` / `--popover-foreground`         | Popover surfaces       |
-| `--primary` / `--primary-foreground`         | Buttons, links         |
-| `--secondary` / `--secondary-foreground`     | Secondary actions      |
-| `--muted` / `--muted-foreground`             | Subdued elements       |
-| `--accent` / `--accent-foreground`           | Highlights             |
-| `--destructive` / `--destructive-foreground` | Errors, danger         |
-| `--border`                                   | Default border color   |
-| `--input`                                    | Input borders          |
-| `--ring`                                     | Focus rings            |
-| `--radius`                                   | Base border radius     |
-| `--chart-1` through `--chart-5`              | Data visualization     |
-| `--sidebar-*`                                | Sidebar variant tokens |
+| Token                                        | Purpose                                  |
+| -------------------------------------------- | ---------------------------------------- |
+| `--background` / `--foreground`              | Page defaults                            |
+| `--card` / `--card-foreground`               | Card surfaces                            |
+| `--popover` / `--popover-foreground`         | Popover surfaces                         |
+| `--primary` / `--primary-foreground`         | Buttons, links                           |
+| `--on-accent`                                | Text on solid accent fills (HSL, ≥4.5:1) |
+| `--secondary` / `--secondary-foreground`     | Secondary actions                        |
+| `--muted` / `--muted-foreground`             | Subdued elements                         |
+| `--accent` / `--accent-foreground`           | Highlights                               |
+| `--destructive` / `--destructive-foreground` | Errors, danger                           |
+| `--border`                                   | Default border color                     |
+| `--input`                                    | Input borders                            |
+| `--ring`                                     | Focus rings                              |
+| `--radius`                                   | Base border radius                       |
+| `--chart-1` through `--chart-5`              | Data visualization                       |
+| `--sidebar-*`                                | Sidebar variant tokens                   |
 
 ### Card Style Tokens
 

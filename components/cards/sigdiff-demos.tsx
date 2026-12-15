@@ -7,7 +7,7 @@ const BG = '#0d1117';
 const CARD = '#161b22';
 const FG = '#e6edf3';
 const FG_SECONDARY = '#8b949e';
-const FG_MUTED = '#484f58';
+const FG_MUTED = '#798391';
 const BORDER = '#30363d';
 const GREEN = '#3fb950';
 const RED = '#f85149';
@@ -183,7 +183,7 @@ export function MockSigdiffTerminal() {
         {phase === 'output' && (
           <div className="space-y-0.5 font-mono text-[10px]">
             {/* Command echo */}
-            <div className="mb-2 opacity-50" style={{ color: FG_MUTED }}>
+            <div className="mb-2" style={{ color: FG_MUTED }}>
               <span>$</span> npx sigdiff {REFS[selectedRef]}
             </div>
 

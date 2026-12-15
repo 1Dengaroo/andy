@@ -56,10 +56,11 @@
   --popover-foreground: 220 8% 10%;
   --primary: 350 58% 36%;
   --primary-foreground: 0 0% 100%;
+  --on-accent: 0 0% 100%;
   --secondary: 216 10% 91%;
   --secondary-foreground: 220 6% 22%;
   --muted: 216 8% 92%;
-  --muted-foreground: 220 5% 44%;
+  --muted-foreground: 220 5% 42%;
   --accent: 216 8% 89%;
   --accent-foreground: 350 58% 36%;
   --destructive: 0 70% 46%;

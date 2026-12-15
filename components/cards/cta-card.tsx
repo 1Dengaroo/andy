@@ -83,7 +83,7 @@ function CTACard() {
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <DropdownMenu>
+          <DropdownMenu modal={false}>
             <DropdownMenuTrigger asChild>
               <Button
                 ref={triggerRef}
@@ -94,7 +94,7 @@ function CTACard() {
                 <ArrowRight className="ml-1 h-3.5 w-3.5 transition-transform duration-200 group-hover/cta:translate-x-0.5" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
+            <DropdownMenuContent align="end" regionLabel="Contact options">
               <DropdownMenuItem asChild>
                 <a href="mailto:andydeng0224@gmail.com?subject=Let's%20Work%20Together">
                   <Mail className="h-4 w-4" />

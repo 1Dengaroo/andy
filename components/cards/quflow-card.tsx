@@ -48,7 +48,7 @@ function QuFlowCard() {
           }}
         />
 
-        <div className="absolute inset-0 overflow-hidden">
+        <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
           {/* Floating app window — right */}
           <div
             className="absolute transition-transform duration-700 group-hover:translate-y-[-4px]"

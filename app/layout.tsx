@@ -18,7 +18,7 @@ const sourceSerif = Source_Serif_4({ subsets: ['latin'], variable: '--font-sourc
 const lexend = Lexend({ subsets: ['latin'], variable: '--font-lexend' });
 const fontVariables = [spaceGrotesk.variable, sourceSerif.variable, lexend.variable].join(' ');
 
-const baseUrl = 'https://andydeng.me';
+const baseUrl = 'https://www.andydeng.me';
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
@@ -56,22 +56,13 @@ export const metadata: Metadata = {
     url: baseUrl,
     siteName: 'Andy Deng',
     locale: 'en_US',
-    type: 'website',
-    images: [
-      {
-        url: '/images/og.webp',
-        width: 1200,
-        height: 630,
-        alt: 'Andy Deng | Software Engineer portfolio website'
-      }
-    ]
+    type: 'website'
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Andy Deng | Software Engineer',
     description:
-      'Software engineer specializing in scalable backend systems, AI infrastructure, and full-stack product development.',
-    images: ['/images/og.webp']
+      'Software engineer specializing in scalable backend systems, AI infrastructure, and full-stack product development.'
   },
   icons: {
     icon: '/logos/favicon.svg'

@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/'
     },
-    sitemap: 'https://andydeng.me/sitemap.xml'
+    sitemap: 'https://www.andydeng.me/sitemap.xml'
   };
 }

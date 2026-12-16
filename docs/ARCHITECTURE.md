@@ -78,7 +78,7 @@ Registry pattern mirroring the theme system:
 
 - **Card grid layout**: `page.tsx` arranges cards in responsive rows with staggered FadeIn animations
 - **FadeIn**: IntersectionObserver wrapper for scroll-triggered opacity + translateY transitions
-- **Controls**: Header bar with site name + settings dialog (theme, font, background pickers)
+- **Controls**: Header bar with site name, a theme picker trigger (lazy popover on desktop, bottom sheet on mobile; see Customization in THEME_FRAMEWORK.md) and a settings dialog (font, background, hide content)
 - **BackgroundCanvas**: Dynamically imported Three.js component (SSR disabled) with theme-aware color palettes
 - **Dialog modals**: Settings panel and contact form
 

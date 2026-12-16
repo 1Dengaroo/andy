@@ -189,10 +189,23 @@ Add to `lib/theme/theme-registry.ts`:
   description: 'Short tagline',
   isDark: false, // true if dark theme
   previewColors: ['oklch(L C H)', 'oklch(L C H)', 'oklch(L C H)'],
+  presetId: '<name>', // same as id for a preset
+  surfaces: { background: 'H S% L%', card: 'H S% L%' }, // must match --background / --card
+  variants: { light: '<name>' } // theme id per mode; list both modes if you ship a variant
 }
 ```
 
-That's it. The theme will appear in the settings picker and work immediately.
+That's it. The theme will appear in the theme picker and work immediately. `surfaces` feeds the accent contrast check, so keep it in sync with the CSS.
+
+## Customization (accent, mode, corners)
+
+The picker layers user choices on top of a preset. Nothing is stored per theme: one JSON value under the `theme-customization` localStorage key, `{ "accent": "teal" | null, "radius": "sharp" | "round" | null }` (`null` = preset default). Anything unrecognized is ignored.
+
+- **Mode** is the preset's `variants` map. Light/Dark swap between each other, Minimal and Claude have a hidden variant (`minimal-dark`, `claude-light`, same token contract, not listed as presets), Minecraft and Spotify are dark-only. Mode itself is stored by next-themes under `theme`.
+- **Accent** swatches live in `lib/theme/accents.ts` (one hex per mode). `lib/theme/contrast.ts` computes WCAG contrast: the accent must reach 3:1 (UI) and 4.5:1 (text; `--primary` is also used as text) against the theme's `--background` and `--card`, and a near-black or white foreground (auto-picked) must reach 4.5:1 on it. Swatches that fail are disabled for that preset/mode and the preset's own accent stays.
+- **Applied as inline CSS variables on `<html>`** (they beat the `[data-theme]` rules): `--primary`, `--primary-foreground`, `--on-accent`, `--ring`, `--accent-primary`, `--chart-1`, `--sidebar-primary(-foreground)`, `--sidebar-ring` for accent; `--radius`, `--card-radius`, `--tag-radius` for corners. Hardcoded tag hover colors inside a theme file are not affected.
+- **No flash**: `app/layout.tsx` inlines a blocking `<head>` script built by `lib/theme/no-flash-script.ts`. It re-derives the active theme from next-themes' `theme` key, validates the stored JSON, and sets the `dark` class and variables before first paint. Contrast results are precomputed at build time with the same functions the picker uses.
+- **Lazy picker**: the trigger (`components/theme/theme-trigger.tsx`) is eager; the popover/sheet and panel are `next/dynamic` chunks, preloaded on hover/focus and mounted on first open. `CustomizationManager` (in `theme-provider.tsx`) keeps variables in sync when the theme changes.
 
 ## Two Color Spaces: Why?
 

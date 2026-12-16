@@ -8,6 +8,7 @@ import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { ThemeProvider } from '@/lib/theme/theme-provider';
 import { themeIds } from '@/lib/theme/theme-registry';
+import { buildNoFlashScript } from '@/lib/theme/no-flash-script';
 import { FontProvider } from '@/lib/font/font-provider';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import LoaderWrapper from '@/components/layout/initial-loader';
@@ -80,6 +81,8 @@ export const metadata: Metadata = {
   }
 };
 
+const noFlashScript = buildNoFlashScript();
+
 export default function RootLayout({
   children
 }: Readonly<{
@@ -88,6 +91,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: noFlashScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

@@ -169,6 +169,9 @@ Add entry to the `themes` array in `lib/theme/theme-registry.ts`:
   name: '<Display Name>',
   description: '<2-4 word tagline>',
   isDark: <boolean>,
+  presetId: '<id>', // same as id for a preset
+  surfaces: { background: '<--background hsl>', card: '<--card hsl>' }, // drives accent contrast checks
+  variants: { dark: '<id>' }, // theme id per mode; omit a mode if the preset is single-mode
   previewColors: ['oklch(surface)', 'oklch(accent)', 'oklch(text)'],
 }
 ```

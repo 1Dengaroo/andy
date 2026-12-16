@@ -10,6 +10,8 @@
 @import '@/styles/themes/minecraft.css';
 @import '@/styles/themes/spotify.css';
 @import '@/styles/themes/claude.css';
+@import '@/styles/themes/minimal-dark.css';
+@import '@/styles/themes/claude-light.css';
 
 @layer base {
   * {

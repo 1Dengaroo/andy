@@ -35,7 +35,14 @@ export const ACCENT_VAR_NAMES = [
   '--chart-1',
   '--sidebar-primary',
   '--sidebar-primary-foreground',
-  '--sidebar-ring'
+  '--sidebar-ring',
+  '--cta-bg',
+  '--cta-fg',
+  '--cta-fg-muted',
+  '--cta-fg-subtle',
+  '--cta-btn-bg',
+  '--cta-btn-bg-hover',
+  '--cta-btn-border'
 ] as const;
 const RADIUS_VAR_NAMES = ['--radius', '--card-radius', '--tag-radius'] as const;
 export const MANAGED_VAR_NAMES: readonly string[] = [...ACCENT_VAR_NAMES, ...RADIUS_VAR_NAMES];
@@ -104,7 +111,15 @@ export function accentVars(
     '--chart-1': hsl,
     '--sidebar-primary': hsl,
     '--sidebar-primary-foreground': fg,
-    '--sidebar-ring': hsl
+    '--sidebar-ring': hsl,
+    // CTA card sits on the accent: full-strength foreground, translucent button tinted by it.
+    '--cta-bg': `hsl(${hsl})`,
+    '--cta-fg': fg,
+    '--cta-fg-muted': fg,
+    '--cta-fg-subtle': fg,
+    '--cta-btn-bg': '0 0% 0% / 0',
+    '--cta-btn-bg-hover': `${fg} / 0.15`,
+    '--cta-btn-border': `${fg} / 0.5`
   };
 }
 

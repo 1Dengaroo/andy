@@ -112,6 +112,6 @@
 
 /* CTA card hardcodes white text; accent-primary is near-white here, so use a dark surface. */
 [data-theme='minimal-dark'] .cta-card {
-  background: hsl(0 0% 14%);
+  background: var(--cta-bg, hsl(0 0% 14%));
   border-color: hsl(0 0% 30%) !important;
 }

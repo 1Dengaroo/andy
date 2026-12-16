@@ -120,3 +120,12 @@
   color: oklch(0.65 0.15 45);
   background: oklch(0.65 0.15 45 / 0.1);
 }
+
+/* CTA card follows a custom accent (--cta-bg is set only then); otherwise the dark panel. */
+[data-theme='claude'] .card-editorial.cta-card {
+  background: var(--cta-bg, hsl(25 12% 13%));
+}
+
+[data-theme='claude'] .card-editorial.cta-card:hover {
+  background: var(--cta-bg, hsl(25 12% 16%));
+}

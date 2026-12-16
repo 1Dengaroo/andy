@@ -73,7 +73,7 @@ function CTACard() {
 
   return (
     <>
-      <Card className="flex h-full w-full flex-col justify-between gap-4 !border-accent-primary/20 bg-accent-primary p-6 sm:flex-row sm:items-center">
+      <Card className="cta-card flex h-full w-full flex-col justify-between gap-4 !border-accent-primary/20 bg-accent-primary p-6 sm:flex-row sm:items-center">
         <div className="flex items-center gap-3">
           <div>
             <p className="heading-serif text-lg font-semibold text-white">Reach out</p>

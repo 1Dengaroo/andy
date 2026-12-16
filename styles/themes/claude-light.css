@@ -95,3 +95,8 @@
   color: hsl(var(--primary));
   background: hsl(var(--primary) / 0.08);
 }
+
+/* CTA card hardcodes white text; darken the terracotta so every text pair is >= 4.5:1. */
+[data-theme='claude-light'] .cta-card {
+  background: oklch(0.45 0.12 38);
+}

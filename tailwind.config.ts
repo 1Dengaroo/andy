@@ -43,6 +43,12 @@ export default {
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
         'on-accent': 'hsl(var(--on-accent, 0 0% 100%))',
+        'cta-fg': 'hsl(var(--cta-fg, 0 0% 100%))',
+        'cta-fg-muted': 'hsl(var(--cta-fg-muted, 0 0% 100% / 0.7))',
+        'cta-fg-subtle': 'hsl(var(--cta-fg-subtle, 0 0% 100% / 0.6))',
+        'cta-btn': 'hsl(var(--cta-btn-bg, 0 0% 100% / 0.1))',
+        'cta-btn-hover': 'hsl(var(--cta-btn-bg-hover, 0 0% 100% / 0.2))',
+        'cta-btn-border': 'hsl(var(--cta-btn-border, 0 0% 100% / 0.2))',
         'accent-primary': 'oklch(var(--accent-primary) / <alpha-value>)',
         'accent-secondary': 'oklch(var(--accent-secondary) / <alpha-value>)'
       },

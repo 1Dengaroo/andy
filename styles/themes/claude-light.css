@@ -1,0 +1,102 @@
+/* Claude (light) — warm cream & terracotta. Mode variant of the Claude preset. */
+
+[data-theme='claude-light'] body {
+  background-color: #f6f2e9;
+  background-image: none;
+  background-attachment: unset;
+}
+
+[data-theme='claude-light'] {
+  --accent-primary: 0.55 0.14 40;
+  --accent-secondary: 0.48 0.12 38;
+
+  --surface-primary: 0.96 0.015 85;
+  --surface-secondary: 0.93 0.018 85;
+  --surface-elevated: 1 0 0;
+  --surface-overlay: 0.9 0.02 80;
+
+  --border-default: 0.86 0.02 80;
+  --border-subtle: 0.9 0.015 82;
+  --border-strong: 0.72 0.03 70;
+
+  --text-primary: 0.22 0.015 50;
+  --text-secondary: 0.4 0.015 55;
+  --text-muted: 0.5 0.015 60;
+  --text-inverse: 1 0 0;
+
+  --shadow-sm: 0 1px 2px oklch(0.3 0.03 50 / 0.08);
+  --shadow-md: 0 4px 10px oklch(0.3 0.03 50 / 0.1);
+  --shadow-lg: 0 10px 24px oklch(0.3 0.03 50 / 0.14);
+
+  --card-radius: 16px;
+  --card-border-width: 1px;
+  --card-border-opacity: 0.6;
+  --card-shadow: none;
+  --card-hover-shadow: var(--shadow-md);
+  --card-hover-y: -3px;
+  --card-accent-bar-height: 0px;
+  --card-accent-bar-scale: 0;
+
+  --heading-font: inherit;
+  --section-label-font: inherit;
+  --section-label-size: 0.75rem;
+  --section-label-tracking: 0.04em;
+  --section-label-transform: uppercase;
+  --tag-font: inherit;
+  --tag-radius: 9999px;
+  --tag-padding-y: 0.25rem;
+  --tag-padding-x: 0.75rem;
+  --tag-font-size: 0.75rem;
+
+  --background: 45 35% 95%;
+  --foreground: 25 15% 14%;
+  --card: 0 0% 100%;
+  --card-foreground: 25 15% 14%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 25 15% 14%;
+  --primary: 17 62% 40%;
+  --primary-foreground: 0 0% 100%;
+  --on-accent: 0 0% 100%;
+  --secondary: 40 25% 90%;
+  --secondary-foreground: 25 12% 24%;
+  --muted: 40 25% 91%;
+  --muted-foreground: 28 10% 38%;
+  --accent: 40 25% 89%;
+  --accent-foreground: 25 15% 14%;
+  --destructive: 0 70% 46%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 40 20% 84%;
+  --input: 40 20% 84%;
+  --ring: 17 62% 40%;
+  --radius: 1rem;
+  --chart-1: 17 62% 40%;
+  --chart-2: 197 40% 38%;
+  --chart-3: 38 70% 40%;
+  --chart-4: 142 35% 34%;
+  --chart-5: 340 40% 44%;
+  --sidebar-background: 40 25% 92%;
+  --sidebar-foreground: 28 10% 38%;
+  --sidebar-primary: 17 62% 40%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 40 25% 88%;
+  --sidebar-accent-foreground: 25 15% 14%;
+  --sidebar-border: 40 20% 82%;
+  --sidebar-ring: 17 62% 40%;
+}
+
+[data-theme='claude-light'] .tag-pill {
+  border-color: hsl(40 20% 82%);
+  color: hsl(28 10% 32%);
+  background: transparent;
+}
+
+[data-theme='claude-light'] .tag-pill:hover {
+  border-color: hsl(var(--primary));
+  color: hsl(var(--primary));
+  background: hsl(var(--primary) / 0.08);
+}
+
+/* CTA card hardcodes white text; darken the terracotta so every text pair is >= 4.5:1. */
+[data-theme='claude-light'] .cta-card {
+  background: var(--cta-bg, oklch(0.45 0.12 38));
+}

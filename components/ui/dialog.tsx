@@ -35,7 +35,7 @@ DialogOverlay.displayName = DialogPrimitive.Overlay.displayName;
  * `inert` on the same siblings removes them from focus and the accessibility tree outright.
  * Skips live regions, scripts and Radix focus guards. Returns a function that restores the DOM.
  */
-function inertBackground(content: HTMLElement): () => void {
+export function inertBackground(content: HTMLElement): () => void {
   const changed: Element[] = [];
   for (const el of Array.from(document.body.children)) {
     if (

@@ -73,11 +73,11 @@ function CTACard() {
 
   return (
     <>
-      <Card className="flex h-full w-full flex-col justify-between gap-4 !border-accent-primary/20 bg-accent-primary p-6 sm:flex-row sm:items-center">
+      <Card className="cta-card flex h-full w-full flex-col justify-between gap-4 !border-accent-primary/20 bg-accent-primary p-6 sm:flex-row sm:items-center">
         <div className="flex items-center gap-3">
           <div>
-            <p className="heading-serif text-lg font-semibold text-white">Reach out</p>
-            <p className="mt-0.5 text-xs text-white/70">
+            <p className="heading-serif text-lg font-semibold text-cta-fg">Reach out</p>
+            <p className="mt-0.5 text-xs text-cta-fg-muted">
               Messages reach me directly &mdash; I&apos;ll get back to you.
             </p>
           </div>
@@ -88,7 +88,7 @@ function CTACard() {
               <Button
                 ref={triggerRef}
                 variant="outline"
-                className="group/cta rounded-sm border-white/20 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 hover:text-white"
+                className="group/cta rounded-sm border-cta-btn-border bg-cta-btn text-cta-fg backdrop-blur-sm hover:bg-cta-btn-hover hover:text-cta-fg"
               >
                 Get in Touch
                 <ArrowRight className="ml-1 h-3.5 w-3.5 transition-transform duration-200 group-hover/cta:translate-x-0.5" />
@@ -118,7 +118,7 @@ function CTACard() {
                         variant="ghost"
                         size="icon"
                         asChild
-                        className="h-8 w-8 text-white/60 transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/10 hover:text-white active:translate-y-0"
+                        className="h-8 w-8 text-cta-fg-subtle transition-all duration-200 hover:-translate-y-0.5 hover:bg-cta-btn-hover hover:text-cta-fg active:translate-y-0"
                       >
                         <Link
                           href={link.href}

@@ -122,3 +122,12 @@
   font-size: 0.68rem;
   letter-spacing: 0.08em;
 }
+
+/* CTA card follows a custom accent (--cta-bg is set only then); otherwise the dark panel. */
+[data-theme='spotify'] .card-editorial.cta-card {
+  background: var(--cta-bg, hsl(0 0% 10%));
+}
+
+[data-theme='spotify'] .card-editorial.cta-card:hover {
+  background: var(--cta-bg, hsl(0 0% 13%));
+}

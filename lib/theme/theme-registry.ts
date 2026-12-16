@@ -103,3 +103,10 @@ export const themeIds = themes.map((t) => t.id);
 export function getTheme(id: string): ThemeDefinition | undefined {
   return themes.find((t) => t.id === id);
 }
+
+/** Themes whose background canvas uses the light palette (`minimal` intentionally keeps the dark one). */
+const LIGHT_CANVAS_THEMES: readonly string[] = ['light', 'dotcom', 'claude-light'];
+
+export function usesLightCanvas(id: string | undefined): boolean {
+  return id !== undefined && LIGHT_CANVAS_THEMES.includes(id);
+}

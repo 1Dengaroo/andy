@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { useTheme } from 'next-themes';
 import * as THREE from 'three';
+import { usesLightCanvas } from '@/lib/theme/theme-registry';
 import { useReducedMotion } from '@/lib/use-reduced-motion';
 
 export default function AuroraBackground() {
@@ -14,7 +15,7 @@ export default function AuroraBackground() {
     const container = containerRef.current;
     if (!container) return;
 
-    const isLight = resolvedTheme === 'light' || resolvedTheme === 'dotcom';
+    const isLight = usesLightCanvas(resolvedTheme);
 
     const scene = new THREE.Scene();
     const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);

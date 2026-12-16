@@ -1,6 +1,6 @@
 'use client';
 
-import { useId } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { useTheme } from 'next-themes';
 import { Check, RotateCcw, Slash } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -33,11 +33,23 @@ export default function ThemePanel(): React.JSX.Element {
   const ids = { preset: useId(), mode: useId(), accent: useId(), radius: useId() };
   const { theme, setTheme, resolvedTheme } = useTheme();
   const { customization, update, reset } = useCustomization();
+  const presetGroupRef = useRef<HTMLDivElement>(null);
+  const focusAfterReset = useRef(false);
+  const [announcement, setAnnouncement] = useState('');
 
   const effectiveId = theme === 'system' ? resolvedTheme : theme;
   const active = getTheme(effectiveId ?? '') ?? themes[1];
   const mode: ThemeMode = active.isDark ? 'dark' : 'light';
   const preset = getTheme(active.presetId) ?? active;
+
+  // The Reset button disables itself once applied, so move focus to the checked preset instead.
+  useEffect(() => {
+    if (!focusAfterReset.current) return;
+    focusAfterReset.current = false;
+    presetGroupRef.current
+      ?.querySelector<HTMLElement>('[role="radio"][data-state="checked"]')
+      ?.focus();
+  }, [preset.id, customization]);
 
   const selectPreset = (id: string): void => {
     const next = getTheme(id);
@@ -67,6 +79,7 @@ export default function ThemePanel(): React.JSX.Element {
           Preset
         </h3>
         <RadioGroup
+          ref={presetGroupRef}
           aria-labelledby={ids.preset}
           value={preset.id}
           onValueChange={selectPreset}
@@ -199,14 +212,19 @@ export default function ThemePanel(): React.JSX.Element {
         size="sm"
         disabled={!canReset}
         onClick={() => {
+          focusAfterReset.current = true;
           reset();
           setTheme('system');
+          setAnnouncement('Theme reset to default');
         }}
         className="self-start"
       >
         <RotateCcw aria-hidden="true" />
         Reset to default
       </Button>
+      <p role="status" className="sr-only">
+        {announcement}
+      </p>
     </div>
   );
 }

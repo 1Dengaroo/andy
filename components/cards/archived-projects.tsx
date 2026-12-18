@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
+import EvendayCard from './evenday-card';
 import LeafpadCard from './leafpad-card';
 import OoeyCard from './ooey-card';
 import QuFlowCard from './quflow-card';
@@ -14,6 +15,7 @@ interface ArchivedProject {
 }
 
 const ALL_ARCHIVED: readonly ArchivedProject[] = [
+  { hash: '#evenday', Card: EvendayCard },
   // Hidden: the read-aloud-silk.vercel.app deployment is paused (503). Remove `hidden` to restore.
   { hash: '#readaloud', Card: ReadAloudCard, hidden: true },
   { hash: '#toolbench', Card: LeafpadCard },

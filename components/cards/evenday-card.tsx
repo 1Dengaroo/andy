@@ -25,7 +25,7 @@ function EvendayCard() {
         id="evenday"
         role="button"
         aria-haspopup="dialog"
-        className={`group relative aspect-[5/2] cursor-pointer overflow-hidden !border-0 lg:aspect-[3/1] ${EVENDAY_THEME}`}
+        className={`group relative aspect-[5/2] cursor-pointer overflow-hidden !border-0 ${EVENDAY_THEME}`}
         tabIndex={0}
         onClick={() => setOpen(true)}
         onKeyDown={(e) => {
@@ -64,7 +64,7 @@ function EvendayCard() {
         {/* SunArc gauge preview (right side) */}
         <div
           aria-hidden="true"
-          className="absolute right-4 top-3 w-24 transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100 sm:right-5 lg:right-[7%] lg:top-1/2 lg:w-36 lg:-translate-y-1/2"
+          className="absolute right-4 top-3 w-24 transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100 sm:right-5 lg:w-28"
         >
           <span
             className="block whitespace-nowrap text-center text-[10px] leading-none"

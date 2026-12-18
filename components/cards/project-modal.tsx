@@ -22,6 +22,7 @@ interface ProjectModalProps {
 
 export function useHashModal(hash: string) {
   const [open, setOpen] = useState(false);
+  const wasOpen = useRef(false);
 
   useEffect(() => {
     if (window.location.hash === `#${hash}`) {
@@ -38,7 +39,13 @@ export function useHashModal(hash: string) {
   }, [hash]);
 
   useEffect(() => {
-    if (!open && window.location.hash === `#${hash}`) {
+    if (open) {
+      wasOpen.current = true;
+      return;
+    }
+    // Only strip the hash after the modal has actually been open; clearing it on mount would
+    // hide it from ArchivedProjects, which needs it to auto-expand.
+    if (wasOpen.current && window.location.hash === `#${hash}`) {
       history.replaceState(null, '', window.location.pathname);
     }
   }, [open, hash]);

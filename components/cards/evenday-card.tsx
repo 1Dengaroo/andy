@@ -5,9 +5,13 @@ import { ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
 import { ProjectModal, useHashModal } from './project-modal';
 import {
+  EVENDAY_DOT,
+  EVENDAY_EDGE,
   EVENDAY_INK,
   EVENDAY_INK_SECONDARY,
   EVENDAY_PAPER,
+  EVENDAY_THEME,
+  EVENDAY_WASH,
   MockEvendayToday,
   SunArc
 } from './evenday-demos';
@@ -21,7 +25,7 @@ function EvendayCard() {
         id="evenday"
         role="button"
         aria-haspopup="dialog"
-        className="group relative aspect-[5/2] cursor-pointer overflow-hidden !border-0 lg:aspect-[3/1]"
+        className={`group relative aspect-[5/2] cursor-pointer overflow-hidden !border-0 lg:aspect-[3/1] ${EVENDAY_THEME}`}
         tabIndex={0}
         onClick={() => setOpen(true)}
         onKeyDown={(e) => {
@@ -31,15 +35,18 @@ function EvendayCard() {
           }
         }}
       >
-        {/* Warm paper base */}
+        {/* Daylight paper / dusk canvas base */}
         <div className="absolute inset-0" style={{ backgroundColor: EVENDAY_PAPER }} />
+
+        {/* Sunrise top wash */}
+        <div aria-hidden className="absolute inset-0" style={{ background: EVENDAY_WASH }} />
 
         {/* Fine dot grid, fading toward the bottom */}
         <div
           aria-hidden
           className="absolute inset-0"
           style={{
-            backgroundImage: 'radial-gradient(circle, rgba(20,20,20,0.16) 1px, transparent 1px)',
+            backgroundImage: `radial-gradient(circle, ${EVENDAY_DOT} 1px, transparent 1px)`,
             backgroundSize: '18px 18px',
             maskImage: 'linear-gradient(to bottom, black 0%, transparent 85%)'
           }}
@@ -50,7 +57,7 @@ function EvendayCard() {
           aria-hidden
           className="absolute -right-8 top-1/2 h-56 w-80 -translate-y-1/2 rounded-full opacity-70 blur-3xl transition-opacity duration-700 group-hover:opacity-100 motion-reduce:transition-none"
           style={{
-            background: 'radial-gradient(circle, rgba(232,150,46,0.22) 0%, transparent 70%)'
+            background: 'radial-gradient(circle, var(--ev-wash-a) 0%, transparent 70%)'
           }}
         />
 
@@ -71,7 +78,7 @@ function EvendayCard() {
               className="absolute inset-x-0 bottom-0 text-center text-lg font-bold leading-none tracking-tight lg:text-xl"
               style={{ color: EVENDAY_INK, fontFamily: 'var(--font-space-grotesk)' }}
             >
-              $74<span className="text-xs lg:text-sm">.89</span>
+              $81<span className="text-xs lg:text-sm">.96</span>
             </span>
           </div>
         </div>
@@ -80,7 +87,7 @@ function EvendayCard() {
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 rounded-[inherit]"
-          style={{ boxShadow: 'inset 0 0 0 1px rgba(20,20,20,0.1)' }}
+          style={{ boxShadow: `inset 0 0 0 1px ${EVENDAY_EDGE}` }}
         />
 
         <CardContent className="relative z-10 flex h-full w-full flex-col justify-end p-5">
@@ -120,12 +127,12 @@ function EvendayCard() {
         open={open}
         onOpenChange={setOpen}
         triggerId="evenday"
-        closeClassName="text-black"
+        closeClassName="text-black dark:text-white"
         className="sm:!max-w-2xl"
         previewClassName=""
         preview={
           <div
-            className="relative h-full w-full p-3 sm:p-5 sm:pb-4"
+            className={`relative h-full w-full p-3 sm:p-5 sm:pb-4 ${EVENDAY_THEME}`}
             style={{ backgroundColor: EVENDAY_PAPER }}
           >
             <MockEvendayToday />

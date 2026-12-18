@@ -45,7 +45,7 @@ function RemesCard() {
         id="remes"
         role="button"
         aria-haspopup="dialog"
-        className="group relative aspect-[5/2] cursor-pointer overflow-hidden !border-0"
+        className="group relative aspect-[5/2] cursor-pointer overflow-hidden !border-0 lg:aspect-[3/1]"
         tabIndex={0}
         onClick={() => setOpen(true)}
         onKeyDown={(e) => {

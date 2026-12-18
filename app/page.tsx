@@ -6,6 +6,7 @@ import AboutCard from '@/components/cards/about-card';
 import SigdiffCard from '@/components/cards/sigdiff-card';
 import CTACard from '@/components/cards/cta-card';
 import RemesCard from '@/components/cards/remes-card';
+import EvendayCard from '@/components/cards/evenday-card';
 import RShortsCard from '@/components/cards/rshorts-card';
 import ArchivedProjects from '@/components/cards/archived-projects';
 import Controls from '@/components/layout/controls';
@@ -53,18 +54,21 @@ const Page = () => {
             </FadeIn>
           </div>
 
-          {/* Row 2: First row of project cards — 3 columns */}
+          {/* Row 2: Featured project cards — 2x2 bento from sm up, newest first */}
           <div
             id="projects"
-            className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
+            className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-3 sm:grid-cols-2"
           >
             <FadeIn>
-              <SigdiffCard />
+              <EvendayCard />
             </FadeIn>
             <FadeIn delay={D}>
-              <RemesCard />
+              <SigdiffCard />
             </FadeIn>
             <FadeIn delay={D * 2}>
+              <RemesCard />
+            </FadeIn>
+            <FadeIn delay={D * 3}>
               <RShortsCard />
             </FadeIn>
           </div>

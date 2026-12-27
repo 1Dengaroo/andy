@@ -5,15 +5,17 @@ import { ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
 import { ProjectModal, useHashModal } from './project-modal';
 import {
-  EVENDAY_DOT,
-  EVENDAY_EDGE,
+  EVENDAY_CANVAS,
+  EVENDAY_CLAY,
   EVENDAY_INK,
   EVENDAY_INK_SECONDARY,
-  EVENDAY_PAPER,
+  EVENDAY_LINE,
+  EVENDAY_PANEL,
   EVENDAY_THEME,
-  EVENDAY_WASH,
-  MockEvendayToday,
-  SunArc
+  EvendayAheadPill,
+  EvendayAmount,
+  EvendayGauge,
+  MockEvendayToday
 } from './evenday-demos';
 
 function EvendayCard() {
@@ -35,51 +37,37 @@ function EvendayCard() {
           }
         }}
       >
-        {/* Daylight paper / dusk canvas base */}
-        <div className="absolute inset-0" style={{ backgroundColor: EVENDAY_PAPER }} />
+        {/* Warm alabaster / charcoal canvas */}
+        <div className="absolute inset-0" style={{ backgroundColor: EVENDAY_CANVAS }} />
 
-        {/* Sunrise top wash */}
-        <div aria-hidden className="absolute inset-0" style={{ background: EVENDAY_WASH }} />
-
-        {/* Fine dot grid, fading toward the bottom */}
+        {/* Clay glow behind the panel, intensifies on hover */}
         <div
           aria-hidden
-          className="absolute inset-0"
+          className="absolute inset-0 opacity-70 transition-opacity duration-500 group-hover:opacity-100 motion-reduce:transition-none"
           style={{
-            backgroundImage: `radial-gradient(circle, ${EVENDAY_DOT} 1px, transparent 1px)`,
-            backgroundSize: '18px 18px',
-            maskImage: 'linear-gradient(to bottom, black 0%, transparent 85%)'
+            background: 'radial-gradient(ellipse 70% 110% at 100% 0%, var(--ev-glow), transparent)'
           }}
         />
 
-        {/* Amber sunrise glow behind the gauge, intensifies on hover */}
-        <div
-          aria-hidden
-          className="absolute -right-8 top-1/2 h-56 w-80 -translate-y-1/2 rounded-full opacity-70 blur-3xl transition-opacity duration-700 group-hover:opacity-100 motion-reduce:transition-none"
-          style={{
-            background: 'radial-gradient(circle, var(--ev-wash-a) 0%, transparent 70%)'
-          }}
-        />
-
-        {/* SunArc gauge preview (right side) */}
+        {/* Mini "You can spend today" panel. Sized to clear the title (left) and arrow (below)
+            at the narrowest grid width, ~306x122. */}
         <div
           aria-hidden="true"
-          className="absolute right-4 top-3 w-24 transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100 sm:right-5 lg:w-28"
+          className="absolute right-3 top-2.5 w-5/12 max-w-48 rounded-lg p-2 transition-transform duration-500 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 xl:top-3"
+          style={{ ...EVENDAY_PANEL, color: EVENDAY_INK }}
         >
           <span
-            className="block whitespace-nowrap text-center text-[10px] leading-none"
+            className="block whitespace-nowrap text-[10px] leading-none"
             style={{ color: EVENDAY_INK_SECONDARY }}
           >
             You can spend today
           </span>
-          <div className="relative mt-2">
-            <SunArc fraction={0.62} className="w-full" />
-            <span
-              className="absolute inset-x-0 bottom-0 text-center text-lg font-bold leading-none tracking-tight lg:text-xl"
-              style={{ color: EVENDAY_INK, fontFamily: 'var(--font-space-grotesk)' }}
-            >
-              $81<span className="text-xs lg:text-sm">.96</span>
-            </span>
+          <div className="mt-1.5 flex items-end justify-between">
+            <div>
+              <EvendayAmount className="text-base xl:text-xl xl:leading-none" />
+              <EvendayAheadPill className="mt-1.5 px-1.5" />
+            </div>
+            <EvendayGauge className="mb-0.5 w-9 shrink-0 xl:w-12" />
           </div>
         </div>
 
@@ -87,7 +75,7 @@ function EvendayCard() {
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 rounded-[inherit]"
-          style={{ boxShadow: `inset 0 0 0 1px ${EVENDAY_EDGE}` }}
+          style={{ boxShadow: `inset 0 0 0 1px ${EVENDAY_LINE}` }}
         />
 
         <CardContent className="relative z-10 flex h-full w-full flex-col justify-end p-5">
@@ -100,13 +88,7 @@ function EvendayCard() {
                 Daily Budgeting PWA
               </span>
               <div className="flex items-center gap-2">
-                <Image
-                  src="/logos/evenday-logo.svg"
-                  alt=""
-                  width={20}
-                  height={20}
-                  className="rounded-sm"
-                />
+                <Image src="/logos/evenday-logo.svg" alt="" width={20} height={20} />
                 <span
                   className="text-xl font-bold tracking-tight sm:text-2xl"
                   style={{ color: EVENDAY_INK, fontFamily: 'var(--font-space-grotesk)' }}
@@ -117,7 +99,7 @@ function EvendayCard() {
             </div>
             <ArrowUpRight
               className="h-4 w-4 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0"
-              style={{ color: EVENDAY_INK_SECONDARY }}
+              style={{ color: EVENDAY_CLAY }}
             />
           </div>
         </CardContent>
@@ -131,35 +113,25 @@ function EvendayCard() {
         className="sm:!max-w-2xl"
         previewClassName=""
         preview={
-          <div
-            className={`relative h-full w-full p-3 sm:p-5 sm:pb-4 ${EVENDAY_THEME}`}
-            style={{ backgroundColor: EVENDAY_PAPER }}
-          >
+          <div className={EVENDAY_THEME}>
             <MockEvendayToday />
           </div>
         }
-        logo={
-          <Image
-            src="/logos/evenday-logo.svg"
-            alt="Evenday"
-            width={20}
-            height={20}
-            className="rounded-lg"
-          />
-        }
+        logo={<Image src="/logos/evenday-logo.svg" alt="Evenday" width={20} height={20} />}
         title="Evenday"
-        subtitle="One number. Every day."
+        subtitle="What can you spend today?"
         link={{ label: 'evenday-app.vercel.app', href: 'https://evenday-app.vercel.app' }}
       >
         <p>
-          A local-first daily budgeting PWA that answers one question: what can you spend today? No
-          accounts or bank links, works offline. Try the one-click Sample Plan on the landing page.
+          A local-first daily budgeting PWA with rollover: no accounts, no bank links, works
+          offline, JSON backup and restore. The landing page preview reacts live to your monthly
+          income.
         </p>
         <p>
-          Built with Next.js App Router, TypeScript, Tailwind, shadcn/ui, and IndexedDB (Dexie),
-          with JSON/CSV export and restore. Includes an animated SunArc gauge, spending pace charts,
-          an expandable breakdown of today&apos;s number, fast expense logging, History search,
-          keyboard shortcuts, and a light/dark WCAG 2.2 AA design system.
+          The full-width workspace (Today, Plan, History, Settings) has a sidebar month strip,
+          quick-add bar, runway projection, top categories, and upcoming bills set aside, in Warm
+          Terracotta or Studio Emerald. Built with Next.js App Router, TypeScript, Tailwind,
+          shadcn/ui, and IndexedDB.
         </p>
       </ProjectModal>
     </>
